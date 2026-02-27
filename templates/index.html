@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fortnite Tracker - Modern Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Cores de Fundo Modernas (Escuras e Profundas) */
+            --bg-dark: #050a12;
+            --bg-panel: rgba(15, 23, 42, 0.6); /* Glassmorphism */
+            --text-main: #f1f5f9;
+            --text-muted: #94a3b8;
+            --accent-cyan: #22d3ee;
+            
+            /* Cores Oficiais de Raridade do Fortnite */
+            --common: #bebebe;
+            --uncommon: #53b400;
+            --rare: #0093e8;
+            --epic: #b258ff;
+            --legendary: #d28a2a;
+            --mythic: #f4ea11;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-dark);
+            /* Fundo com degradê radial sutil e textura de rede */
+            background-image: 
+                radial-gradient(circle at center, #1e293b 0%, var(--bg-dark) 70%),
+                url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIj48ZyBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiM5NGEzYjgiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTAgMGg0MHY0MEgwVjB6bTIwIDIwaDIwdjIwSDIWMjB6TTAgMjBoMjB2MjBIMFYyMHoyMCAwaDIwdjIwSDIwVjB6Ii8+PC9nPjwvZz48L3N2Zz4=');
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1500px;
+            margin: 0 auto;
+            background: var(--bg-panel);
+            /* Efeito Glassmorphism (Vidro Embaçado) */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        /* --- Cabeçalho Moderno --- */
+        h1 {
+            font-family: 'Rajdhani', sans-serif; /* Fonte Tech/Gamer */
+            font-size: 3.5rem;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--text-main);
+            text-align: center;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
+            background: linear-gradient(180deg, #fff 0%, #a0aec0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-stats {
+            text-align: center;
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        .header-stats strong {
+            color: var(--accent-cyan);
+            font-weight: 700;
+        }
+
+        /* --- Filtros Avançados (Painel de Tech) --- */
+        .filters-section {
+            background: rgba(0, 0, 0, 0.2);
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            margin-bottom: 50px;
+        }
+
+        .search-row {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 16px 20px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            font-size: 16px;
+            background: rgba(15, 23, 42, 0.8);
+            color: var(--text-main);
+            transition: 0.3s;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-cyan);
+            box-shadow: 0 0 10px rgba(34, 211, 238, 0.3);
+        }
+
+        .search-btn {
+            padding: 0 35px;
+            background: var(--accent-cyan);
+            color: var(--bg-dark);
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+            text-transform: uppercase;
+        }
+
+        .search-btn:hover {
+            opacity: 0.85;
+            transform: translateY(-1px);
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .filter-group label {
+            font-weight: 700;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .filter-select {
+            padding: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            background: rgba(15, 23, 42, 0.8);
+            color: var(--text-main);
+            width: 100%;
+            cursor: pointer;
+        }
+
+        .filter-actions {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        .apply-btn, .clear-btn {
+            padding: 12px 28px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            text-transform: uppercase;
+            transition: 0.2s;
+        }
+
+        .apply-btn {
+            background: #1e293b;
+            color: var(--text-main);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .apply-btn:hover {
+            background: #334155;
+        }
+
+        .clear-btn {
+            background: transparent;
+            color: var(--text-muted);
+            border: 1px solid transparent;
+        }
+
+        .clear-btn:hover {
+            color: var(--text-main);
+            border-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* --- Grid de Skins --- */
+        .skins-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .skin-card {
+            background: #0f172a;
+            border-radius: 16px;
+            overflow: hidden;
+            transition: 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            position: relative;
+            /* Borda padrão fina e escura */
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .skin-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            z-index: 10;
+        }
+
+        /* --- ESTILOS DE RARIDADE DINÂMICOS --- */
+        /* Common */
+        .skin-card.common { border-color: rgba(190, 190, 190, 0.3); }
+        .skin-card.common:hover { box-shadow: 0 10px 30px rgba(190, 190, 190, 0.2); }
+        .skin-card.common .rarity-badge { background: var(--common); color: #000; }
+        .skin-card.common .skin-image-bg { background: radial-gradient(circle, rgba(190, 190, 190, 0.2) 0%, #0f172a 70%); }
+
+        /* Uncommon */
+        .skin-card.uncommon { border-color: rgba(83, 180, 0, 0.3); }
+        .skin-card.uncommon:hover { box-shadow: 0 10px 30px rgba(83, 180, 0, 0.2); }
+        .skin-card.uncommon .rarity-badge { background: var(--uncommon); }
+        .skin-card.uncommon .skin-image-bg { background: radial-gradient(circle, rgba(83, 180, 0, 0.2) 0%, #0f172a 70%); }
+
+        /* Rare */
+        .skin-card.rare { border-color: rgba(0, 147, 232, 0.4); }
+        .skin-card.rare:hover { box-shadow: 0 10px 35px rgba(0, 147, 232, 0.3); }
+        .skin-card.rare .rarity-badge { background: var(--rare); }
+        .skin-card.rare .skin-image-bg { background: radial-gradient(circle, rgba(0, 147, 232, 0.2) 0%, #0f172a 70%); }
+
+        /* Epic */
+        .skin-card.epic { border-color: rgba(178, 88, 255, 0.5); }
+        .skin-card.epic:hover { box-shadow: 0 10px 40px rgba(178, 88, 255, 0.4); }
+        .skin-card.epic .rarity-badge { background: var(--epic); }
+        .skin-card.epic .skin-image-bg { background: radial-gradient(circle, rgba(178, 88, 255, 0.2) 0%, #0f172a 70%); }
+
+        /* Legendary */
+        .skin-card.legendary { border-color: rgba(210, 138, 42, 0.6); }
+        .skin-card.legendary:hover { box-shadow: 0 10px 50px rgba(210, 138, 42, 0.5); }
+        .skin-card.legendary .rarity-badge { background: var(--legendary); }
+        .skin-card.legendary .skin-image-bg { background: radial-gradient(circle, rgba(210, 138, 42, 0.2) 0%, #0f172a 70%); }
+
+        /* Icon / Mythic (Amarelo) */
+        .skin-card.mythic { border-color: rgba(244, 234, 17, 0.7); }
+        .skin-card.mythic:hover { box-shadow: 0 10px 50px rgba(244, 234, 17, 0.5); }
+        .skin-card.mythic .rarity-badge { background: var(--mythic); color: #000; }
+        .skin-card.mythic .skin-image-bg { background: radial-gradient(circle, rgba(244, 234, 17, 0.2) 0%, #0f172a 70%); }
+
+        /* --- Conteúdo do Card --- */
+        .skin-image-bg {
+            width: 100%;
+            height: 230px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .skin-image-bg img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 10px 20px rgba(0,0,0,0.5));
+        }
+
+        .skin-info {
+            padding: 20px;
+            background: linear-gradient(180deg, rgba(15, 23, 42, 0) 0%, rgba(15, 23, 42, 1) 100%);
+        }
+
+        .skin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+            gap: 10px;
+        }
+
+        .skin-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--text-main);
+            flex: 1;
+        }
+
+        .rarity-badge {
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.7rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            white-space: nowrap;
+        }
+
+        .skin-description {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 18px;
+            line-height: 1.5;
+            font-weight: 400;
+        }
+
+        .view-btn {
+            display: block;
+            text-align: center;
+            background: transparent;
+            color: var(--text-main);
+            text-decoration: none;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: 0.2s;
+        }
+
+        .skin-card:hover .view-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .container { padding: 20px; border-radius: 16px; }
+            .search-row { flex-direction: column; }
+            .filters-grid { grid-template-columns: 1fr; }
+            .results-info { flex-direction: column; text-align: center; gap: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Fortnite Database</h1>
+
+        <div class="header-stats">
+            Acessando cofre com <strong>{{ total_results if total_results else '0' }}</strong> itens cosméticos
+        </div>
+
+        <div class="filters-section">
+            <form method="GET" action="/" id="filter-form">
+                <div class="search-row">
+                    <input 
+                        type="text" 
+                        class="search-input" 
+                        name="q" 
+                        placeholder="Nome da skin... (ex: Peely, Raven)"
+                        value="{{ search_query }}"
+                        autocomplete="off"
+                    >
+                    <button type="submit" class="search-btn">BUSCAR</button>
+                </div>
+
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <label>🎯 Tipo</label>
+                        <select name="type" class="filter-select">
+                            <option value="">Todos</option>
+                            {% for type in cosmetic_types %}
+                                <option value="{{ type.value }}" {% if cosmetic_type == type.value %}selected{% endif %}>
+                                    {{ type.display }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>💎 Raridade</label>
+                        <select name="rarity" class="filter-select">
+                            <option value="">Todas</option>
+                            {% for rarity_item in rarities %}
+                                <option value="{{ rarity_item.value }}" {% if rarity == rarity_item.value %}selected{% endif %}>
+                                    {{ rarity_item.display }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <div class="filter-group">
+                        <label>📊 Ordenar por</label>
+                        <select name="sort" class="filter-select">
+                            <option value="name" {% if sort_by == 'name' %}selected{% endif %}>Nome (A-Z)</option>
+                            <option value="rarity" {% if sort_by == 'rarity' %}selected{% endif %}>Raridade</option>
+                            <option value="newest" {% if sort_by == 'newest' %}selected{% endif %}>Mais recentes</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="filter-actions">
+                    <button type="submit" class="apply-btn">Aplicar Filtros</button>
+                    <a href="/" class="clear-btn">Limpar</a>
+                </div>
+            </form>
+        </div>
+
+        {% if error %}
+            <div class="error-message" style="background: rgba(220, 38, 38, 0.1); color: #ef4444; padding: 20px; border-radius: 10px; border: 1px solid #ef4444; margin-bottom: 30px; text-align: center;">
+                ⚠️ ERRO: {{ error }}
+            </div>
+        {% endif %}
+
+        {% if skins %}
+            <div class="results-info" style="display: flex; justify-content: space-between; padding: 15px; background: rgba(0,0,0,0.2); border-radius: 10px; margin-bottom: 30px; color: var(--text-muted);">
+                <div>Mostrando {{ showing_start }}-{{ showing_end }} de {{ total_results }}</div>
+                {% if total_pages > 1 %}
+                    <div>Página {{ current_page }} de {{ total_pages }}</div>
+                {% endif %}
+            </div>
+
+            <div class="skins-grid">
+                {% for skin in skins %}
+                    <div class="skin-card {{ skin.rarity.value if skin.rarity.value else 'common' }}" onclick="window.location.href='/skin/{{ skin.id }}'">
+                        
+                        <div class="skin-image-bg">
+                            {% if skin.images and skin.images.icon %}
+                                <img src="{{ skin.images.icon }}" alt="{{ skin.name }}" loading="lazy">
+                            {% else %}
+                                <div style="color: var(--fn-cyan); text-align: center; font-size: 4em; font-family: 'Luckiest Guy';">🎮</div>
+                            {% endif %}
+                        </div>
+
+                        <div class="skin-info">
+                            <div class="skin-header">
+                                <div class="skin-name">{{ skin.name }}</div>
+                                <span class="rarity-badge">
+                                    {{ skin.rarity.displayValue if skin.rarity.displayValue else 'Comum' }}
+                                </span>
+                            </div>
+                            <div class="skin-description">
+                                {{ skin.description[:80] + '...' if skin.description and skin.description|length > 80 else skin.description }}
+                            </div>
+                            <a href="/skin/{{ skin.id }}" class="view-btn" onclick="event.stopPropagation();">Ver Item</a>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+
+            {% if total_pages > 1 %}
+                <div class="pagination" style="margin-top: 50px; text-align: center; display: flex; justify-content: center; gap: 10px;">
+                    <a href="?page={{ current_page - 1 if current_page > 1 else 1 }}" style="padding: 10px 20px; background: #1e293b; border-radius: 8px; color: white; text-decoration: none;">Anterior</a>
+                    <span style="padding: 10px;">{{ current_page }} / {{ total_pages }}</span>
+                    <a href="?page={{ current_page + 1 if current_page < total_pages else total_pages }}" style="padding: 10px 20px; background: #1e293b; border-radius: 8px; color: white; text-decoration: none;">Próxima</a>
+                </div>
+            {% endif %}
+
+        {% else %}
+            {% if not error %}
+                <div class="no-results" style="text-align: center; padding: 100px; color: var(--text-muted);">
+                    <div style="font-size: 4em; margin-bottom: 20px;">🔍</div>
+                    <h2>Nenhuma skin encontrada</h2>
+                    <p>Tente ajustar seus filtros de busca.</p>
+                </div>
+            {% endif %}
+        {% endif %}
+    </div>
+
+    <script>
+        // Mantém os filtros ao submeter o formulário
+        document.getElementById('filter-form').addEventListener('submit', function(e) {
+            const searchBtn = document.querySelector('.search-btn');
+            searchBtn.innerHTML = '...';
+            searchBtn.style.opacity = '0.5';
+        });
+    </script>
+</body>
+</html>
